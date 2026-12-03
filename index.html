@@ -1,1194 +1,813 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Varun | CSE (AI/ML) Student</title>
-
-    <style>
-
-        /* =========================
-           RESET
-        ========================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: #ffffff;
-            line-height: 1.6;
-
-            /* BLACK + RED BACKGROUND */
-            background:
-                radial-gradient(
-                    circle at top left,
-                    rgba(180, 0, 0, 0.35),
-                    transparent 35%
-                ),
-                radial-gradient(
-                    circle at bottom right,
-                    rgba(255, 0, 0, 0.18),
-                    transparent 35%
-                ),
-                linear-gradient(
-                    135deg,
-                    #000000,
-                    #080808,
-                    #120000
-                );
-
-            background-attachment: fixed;
-            min-height: 100vh;
-        }
-
-
-        /* =========================
-           NAVBAR
-        ========================= */
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-
-            background: rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(12px);
-
-            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
-        }
-
-        .nav-container {
-            max-width: 1150px;
-            margin: auto;
-
-            padding: 18px 25px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #ff2020;
-
-            text-shadow:
-                0 0 10px rgba(255, 0, 0, 0.6);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #ffffff;
-            font-size: 15px;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #ff2020;
-
-            text-shadow:
-                0 0 10px rgba(255, 0, 0, 0.7);
-        }
-
-
-        /* =========================
-           GENERAL SECTION
-        ========================= */
-
-        section {
-            max-width: 1150px;
-            margin: auto;
-            padding: 110px 25px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 38px;
-            margin-bottom: 55px;
-        }
-
-        .section-title span {
-            color: #ff2020;
-
-            text-shadow:
-                0 0 12px rgba(255, 0, 0, 0.5);
-        }
-
-
-        /* =========================
-           HOME
-        ========================= */
-
-        #home {
-            min-height: 100vh;
-
-            display: flex;
-            align-items: center;
-
-            position: relative;
-        }
-
-        .home-content {
-            max-width: 800px;
-
-            animation: fadeUp 1s ease;
-        }
-
-        .hello {
-            color: #ff2020;
-            font-size: 21px;
-            margin-bottom: 10px;
-
-            text-shadow:
-                0 0 10px rgba(255, 0, 0, 0.6);
-        }
-
-        .home-content h1 {
-            font-size: 60px;
-            line-height: 1.15;
-            margin-bottom: 15px;
-        }
-
-        .home-content h1 span {
-            color: #ff2020;
-
-            text-shadow:
-                0 0 15px rgba(255, 0, 0, 0.6);
-        }
-
-        .home-content h2 {
-            font-size: 27px;
-            color: #dddddd;
-            margin-bottom: 20px;
-        }
-
-        .home-content p {
-            color: #aaaaaa;
-            font-size: 17px;
-
-            max-width: 680px;
-
-            margin-bottom: 30px;
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================= */
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-
-            padding: 13px 27px;
-
-            border-radius: 6px;
-
-            text-decoration: none;
-
-            font-weight: bold;
-
-            transition: 0.3s;
-        }
-
-        .primary {
-            background: #e60000;
-            color: #ffffff;
-
-            box-shadow:
-                0 0 15px rgba(255, 0, 0, 0.35);
-        }
-
-        .primary:hover {
-            background: #ff1a1a;
-
-            transform: translateY(-4px);
-
-            box-shadow:
-                0 0 25px rgba(255, 0, 0, 0.65);
-        }
-
-        .secondary {
-            border: 1px solid #e60000;
-            color: #ff2020;
-
-            background: transparent;
-        }
-
-        .secondary:hover {
-            background: #e60000;
-            color: white;
-
-            transform: translateY(-4px);
-
-            box-shadow:
-                0 0 20px rgba(255, 0, 0, 0.5);
-        }
-
-
-        /* =========================
-           ABOUT
-        ========================= */
-
-        .about-container {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 50px;
-
-            align-items: center;
-        }
-
-        .about-text p {
-            color: #bdbdbd;
-
-            margin-bottom: 18px;
-
-            font-size: 17px;
-        }
-
-        .about-info {
-            display: grid;
-            gap: 15px;
-        }
-
-        .info-box {
-            background: rgba(10, 10, 10, 0.8);
-
-            border: 1px solid rgba(255, 0, 0, 0.25);
-
-            padding: 22px;
-
-            border-radius: 10px;
-
-            transition: 0.3s;
-        }
-
-        .info-box:hover {
-            transform: translateX(8px);
-
-            border-color: #ff2020;
-
-            box-shadow:
-                0 0 18px rgba(255, 0, 0, 0.2);
-        }
-
-        .info-box h3 {
-            color: #ff2020;
-
-            margin-bottom: 5px;
-        }
-
-        .info-box p {
-            color: #cccccc;
-        }
-
-
-        /* =========================
-           SKILLS
-        ========================= */
-
-        .skills-container {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 20px;
-        }
-
-        .skill-card {
-            background: rgba(8, 8, 8, 0.85);
-
-            padding: 30px;
-
-            border-radius: 10px;
-
-            border: 1px solid rgba(255, 0, 0, 0.22);
-
-            text-align: center;
-
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-
-            border-color: #ff2020;
-
-            box-shadow:
-                0 0 25px rgba(255, 0, 0, 0.22);
-        }
-
-        .skill-card .icon {
-            font-size: 42px;
-
-            margin-bottom: 15px;
-        }
-
-        .skill-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .skill-card p {
-            color: #999999;
-        }
-
-
-        /* =========================
-           PROJECTS
-        ========================= */
-
-        .projects-container {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 25px;
-        }
-
-        .project-card {
-            background: rgba(8, 8, 8, 0.9);
-
-            border: 1px solid rgba(255, 0, 0, 0.25);
-
-            padding: 30px;
-
-            border-radius: 10px;
-
-            transition: 0.3s;
-
-            position: relative;
-
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: "";
-
-            position: absolute;
-
-            top: 0;
-            left: 0;
-
-            width: 100%;
-            height: 3px;
-
-            background: #e60000;
-        }
-
-        .project-card:hover {
-            transform: translateY(-7px);
-
-            border-color: #ff2020;
-
-            box-shadow:
-                0 10px 35px rgba(255, 0, 0, 0.18);
-        }
-
-        .project-card h3 {
-            color: #ff2020;
-
-            font-size: 22px;
-
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #bdbdbd;
-
-            margin-bottom: 20px;
-        }
-
-        .project-tags {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-        }
-
-        .tag {
-            background: #181818;
-
-            color: #cccccc;
-
-            border: 1px solid #333333;
-
-            padding: 5px 10px;
-
-            border-radius: 4px;
-
-            font-size: 13px;
-        }
-
-
-        /* =========================
-           EDUCATION
-        ========================= */
-
-        .education-card {
-            max-width: 750px;
-
-            margin: auto;
-
-            background: rgba(8, 8, 8, 0.85);
-
-            padding: 30px;
-
-            border-left: 4px solid #e60000;
-
-            border-radius: 8px;
-
-            border-top: 1px solid rgba(255, 0, 0, 0.2);
-
-            border-right: 1px solid rgba(255, 0, 0, 0.2);
-
-            border-bottom: 1px solid rgba(255, 0, 0, 0.2);
-        }
-
-        .education-card h3 {
-            color: #ff2020;
-
-            font-size: 23px;
-        }
-
-        .education-card h4 {
-            margin: 8px 0;
-
-            color: #ffffff;
-        }
-
-        .education-card p {
-            color: #999999;
-        }
-
-
-        /* =========================
-           CONTACT
-        ========================= */
-
-        .contact-container {
-            max-width: 700px;
-
-            margin: auto;
-
-            text-align: center;
-        }
-
-        .contact-container p {
-            color: #bdbdbd;
-
-            margin-bottom: 30px;
-        }
-
-        .contact-links {
-            display: flex;
-
-            justify-content: center;
-
-            flex-wrap: wrap;
-
-            gap: 15px;
-        }
-
-        .contact-link {
-            padding: 12px 22px;
-
-            background: #0a0a0a;
-
-            border: 1px solid rgba(255, 0, 0, 0.3);
-
-            border-radius: 6px;
-
-            text-decoration: none;
-
-            color: white;
-
-            transition: 0.3s;
-        }
-
-        .contact-link:hover {
-            border-color: #ff2020;
-
-            color: #ff2020;
-
-            transform: translateY(-4px);
-
-            box-shadow:
-                0 0 15px rgba(255, 0, 0, 0.25);
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            text-align: center;
-
-            padding: 25px;
-
-            border-top:
-                1px solid rgba(255, 0, 0, 0.2);
-
-            color: #666666;
-
-            background: #000000;
-        }
-
-
-        /* =========================
-           ANIMATION
-        ========================= */
-
-        @keyframes fadeUp {
-
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 768px) {
-
-            .nav-container {
-                flex-direction: column;
-
-                gap: 12px;
-            }
-
-            .nav-links {
-                gap: 15px;
-
-                flex-wrap: wrap;
-
-                justify-content: center;
-            }
-
-            .home-content h1 {
-                font-size: 42px;
-            }
-
-            .home-content h2 {
-                font-size: 21px;
-            }
-
-            .about-container {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .projects-container {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 85px 20px;
-            }
-
-            .section-title {
-                font-size: 32px;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Varun | Comic Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --red: #ed1c24;
+    --yellow: #ffe600;
+    --black: #111111;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f0e5;
+    color: var(--black);
+    overflow-x: hidden;
+}
+
+/* COMIC BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image: radial-gradient(#111 1px, transparent 1px);
+    background-size: 9px 9px;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--red);
+    border-bottom: 4px solid black;
+    box-shadow: 0 5px 0 black;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Bangers', cursive;
+    font-size: 35px;
+    color: var(--yellow);
+    letter-spacing: 2px;
+    text-shadow: 3px 3px black;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 25px;
+}
+
+.section-title {
+    font-family: 'Bangers', cursive;
+    text-align: center;
+    font-size: 55px;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    text-shadow: 3px 3px var(--yellow);
+}
+
+.section-title span {
+    color: var(--red);
+}
+
+/* COMIC PANEL */
+
+.comic-panel {
+    background: white;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+    padding: 30px;
+    transition: 0.25s;
+}
+
+.comic-panel:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 12px 12px 0 black;
+}
+
+/* HOME */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 140px;
+}
+
+.home-content {
+    max-width: 850px;
+    animation: popIn 0.8s ease;
+}
+
+.comic-label {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid black;
+    padding: 8px 18px;
+    font-weight: 900;
+    transform: rotate(-3deg);
+    margin-bottom: 25px;
+    box-shadow: 4px 4px black;
+}
+
+.home-content h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(65px, 10vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 3px;
+    text-shadow: 5px 5px var(--yellow);
+    margin-bottom: 25px;
+}
+
+.home-content h1 span {
+    color: var(--red);
+    display: block;
+    text-shadow: 5px 5px black;
+}
+
+.home-content h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    max-width: 700px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* COMIC BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 3px solid black;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 5px 5px black;
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--red);
+    color: white;
+}
+
+.secondary {
+    background: var(--yellow);
+    color: black;
+}
+
+.btn:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px black;
+}
+
+/* ABOUT */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-info {
+    display: grid;
+    gap: 18px;
+}
+
+.info-box {
+    background: white;
+    border: 3px solid black;
+    padding: 20px;
+    box-shadow: 5px 5px black;
+}
+
+.info-box:nth-child(2) {
+    background: var(--yellow);
+}
+
+.info-box h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 27px;
+    color: var(--red);
+    letter-spacing: 1px;
+}
+
+.info-box p {
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* SKILLS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: white;
+    border: 4px solid black;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 7px 7px black;
+    transition: 0.25s;
+}
+
+.skill-card:nth-child(even) {
+    background: var(--yellow);
+}
+
+.skill-card:hover {
+    transform: rotate(-2deg) scale(1.04);
+}
+
+.skill-card .icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 600;
+}
+
+/* PROJECTS */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background: white;
+    border: 4px solid black;
+    padding: 30px;
+    box-shadow: 8px 8px black;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:nth-child(2) {
+    background: #fff3a0;
+}
+
+.project-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+}
+
+.project-number {
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    color: var(--red);
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 30px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    background: var(--red);
+    color: white;
+    padding: 6px 12px;
+    border: 2px solid black;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* EDUCATION */
+
+.education-card {
+    max-width: 800px;
+    margin: auto;
+    background: var(--yellow);
+    border: 4px solid black;
+    padding: 35px;
+    box-shadow: 9px 9px black;
+}
+
+.education-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 35px;
+    color: var(--red);
+}
+
+.education-card h4 {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.education-card p {
+    margin-top: 12px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact-container {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-container p {
+    font-weight: 600;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.contact-link {
+    padding: 13px 22px;
+    background: var(--red);
+    color: white;
+    border: 3px solid black;
+    text-decoration: none;
+    font-weight: 900;
+    box-shadow: 5px 5px black;
+    transition: 0.2s;
+}
+
+.contact-link:hover {
+    background: var(--yellow);
+    color: black;
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px black;
+}
+
+/* FOOTER */
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    border-top: 5px solid var(--red);
+    font-weight: 700;
+}
+
+/* ANIMATION */
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 85px 20px;
+    }
+
+    .home-content h1 {
+        font-size: 65px;
+    }
+
+    .home-content h2 {
+        font-size: 18px;
+    }
+
+    .about-container,
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 43px;
+    }
+
+}
+
+@media(max-width: 400px) {
+    .nav-links {
+        gap: 9px;
+    }
+
+    .home-content h1 {
+        font-size: 54px;
+    }
+
+    .btn {
+        padding: 12px 17px;
+    }
+}
+
+</style>
 </head>
-
 
 <body>
 
+<!-- NAVBAR -->
 
-    <!-- =========================
-         NAVIGATION
-    ========================== -->
+<nav>
+    <div class="nav-container">
 
-    <nav>
+        <div class="logo">VARUN!</div>
 
-        <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-            <div class="logo">
-                Varun.
-            </div>
+    </div>
+</nav>
 
-            <ul class="nav-links">
+<!-- HOME -->
 
-                <li>
-                    <a href="#home">Home</a>
-                </li>
+<section id="home">
 
-                <li>
-                    <a href="#about">About</a>
-                </li>
+    <div class="home-content">
 
-                <li>
-                    <a href="#skills">Skills</a>
-                </li>
-
-                <li>
-                    <a href="#projects">Projects</a>
-                </li>
-
-                <li>
-                    <a href="#education">Education</a>
-                </li>
-
-                <li>
-                    <a href="#contact">Contact</a>
-                </li>
-
-            </ul>
-
+        <div class="comic-label">
+            THE DEVELOPER ORIGIN STORY
         </div>
 
-    </nav>
-
-
-    <!-- =========================
-         HOME
-    ========================== -->
-
-    <section id="home">
-
-        <div class="home-content">
-
-            <div class="hello">
-                HELLO, I'M
-            </div>
-
-            <h1>
-                Vedhuruparthi
-                <span>Varun</span>
-            </h1>
-
-            <h2>
-                CSE (AI/ML) Student |
-                Python & C Developer
-            </h2>
-
-            <p>
-                I am studying Computer Science and Engineering
-                with a specialization in Artificial Intelligence
-                and Machine Learning. I am passionate about
-                programming, problem solving, and building
-                useful projects.
-            </p>
-
-            <div class="buttons">
-
-                <a
-                    href="#projects"
-                    class="btn primary"
-                >
-                    View Projects
-                </a>
-
-                <a
-                    href="#contact"
-                    class="btn secondary"
-                >
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         ABOUT
-    ========================== -->
-
-    <section id="about">
-
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <div class="about-container">
-
-            <div class="about-text">
-
-                <p>
-                    I am a B.Tech student specializing in
-                    Computer Science and Engineering with
-                    Artificial Intelligence and Machine Learning.
-                </p>
-
-                <p>
-                    I enjoy learning programming languages,
-                    developing projects, solving programming
-                    problems, and exploring new technologies.
-                </p>
-
-                <p>
-                    Currently, I am focusing on improving my
-                    programming skills in C and Python while
-                    learning more about Artificial Intelligence
-                    and Machine Learning.
-                </p>
-
-            </div>
-
-
-            <div class="about-info">
-
-                <div class="info-box">
-
-                    <h3>
-                        Course
-                    </h3>
-
-                    <p>
-                        B.Tech CSE (AI/ML)
-                    </p>
-
-                </div>
-
-
-                <div class="info-box">
-
-                    <h3>
-                        Programming
-                    </h3>
-
-                    <p>
-                        C, Python, HTML, CSS
-                    </p>
-
-                </div>
-
-
-                <div class="info-box">
-
-                    <h3>
-                        Interests
-                    </h3>
-
-                    <p>
-                        AI/ML, Web Development, DSA
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         SKILLS
-    ========================== -->
-
-    <section id="skills">
-
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
-
-        <div class="skills-container">
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    💻
-                </div>
-
-                <h3>
-                    C Programming
-                </h3>
-
-                <p>
-                    Data Structures, algorithms,
-                    pointers, functions and
-                    problem solving.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    🐍
-                </div>
-
-                <h3>
-                    Python
-                </h3>
-
-                <p>
-                    Python programming, functions,
-                    OOP, file handling and
-                    problem solving.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    🌐
-                </div>
-
-                <h3>
-                    Web Development
-                </h3>
-
-                <p>
-                    HTML, CSS and responsive
-                    website development.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    🧠
-                </div>
-
-                <h3>
-                    AI & ML
-                </h3>
-
-                <p>
-                    Learning Artificial Intelligence,
-                    Machine Learning and data concepts.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    📊
-                </div>
-
-                <h3>
-                    Power BI
-                </h3>
-
-                <p>
-                    Data visualization, dashboards
-                    and basic data analysis.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card">
-
-                <div class="icon">
-                    🔧
-                </div>
-
-                <h3>
-                    Tools
-                </h3>
-
-                <p>
-                    VS Code, GitHub and other
-                    development tools.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         PROJECTS
-    ========================== -->
-
-    <section id="projects">
-
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
-        <div class="projects-container">
-
-
-            <div class="project-card">
-
-                <h3>
-                    GPS Navigation System
-                </h3>
-
-                <p>
-                    A navigation system developed using C
-                    and Data Structures. It uses graph
-                    concepts and Dijkstra's algorithm
-                    to find efficient routes.
-                </p>
-
-                <div class="project-tags">
-
-                    <span class="tag">
-                        C
-                    </span>
-
-                    <span class="tag">
-                        DSA
-                    </span>
-
-                    <span class="tag">
-                        Graphs
-                    </span>
-
-                    <span class="tag">
-                        Dijkstra
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="project-card">
-
-                <h3>
-                    Birthday Website
-                </h3>
-
-                <p>
-                    A responsive birthday greeting website
-                    created using HTML, CSS and JavaScript
-                    with animations and an interactive design.
-                </p>
-
-                <div class="project-tags">
-
-                    <span class="tag">
-                        HTML
-                    </span>
-
-                    <span class="tag">
-                        CSS
-                    </span>
-
-                    <span class="tag">
-                        JavaScript
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="project-card">
-
-                <h3>
-                    Python CryptoTools
-                </h3>
-
-                <p>
-                    A Python package containing simple
-                    encryption and encoding utilities
-                    including Caesar cipher, reverse cipher
-                    and binary encoding.
-                </p>
-
-                <div class="project-tags">
-
-                    <span class="tag">
-                        Python
-                    </span>
-
-                    <span class="tag">
-                        Package
-                    </span>
-
-                    <span class="tag">
-                        Encryption
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="project-card">
-
-                <h3>
-                    Power BI Dashboard
-                </h3>
-
-                <p>
-                    A data analysis and visualization project
-                    using Power BI to create interactive
-                    dashboards and explore datasets.
-                </p>
-
-                <div class="project-tags">
-
-                    <span class="tag">
-                        Power BI
-                    </span>
-
-                    <span class="tag">
-                        Data Analysis
-                    </span>
-
-                    <span class="tag">
-                        Visualization
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         EDUCATION
-    ========================== -->
-
-    <section id="education">
-
-        <h2 class="section-title">
-            <span>Education</span>
-        </h2>
-
-        <div class="education-card">
-
-            <h3>
-                B.Tech – Computer Science & Engineering
-            </h3>
-
-            <h4>
-                Artificial Intelligence & Machine Learning
-            </h4>
-
-            <p>
-                Currently pursuing B.Tech in
-                CSE (AI/ML).
-            </p>
-
-            <p>
-                Focus Areas: Programming, Data Structures,
-                Artificial Intelligence, Machine Learning
-                and Web Development.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONTACT
-    ========================== -->
-
-    <section id="contact">
-
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
-
-        <div class="contact-container">
-
-            <p>
-                Interested in connecting or discussing
-                a project? Feel free to reach out.
-            </p>
-
-            <div class="contact-links">
-
-                <a
-                    href="mailto:yourmail@gmail.com"
-                    class="contact-link"
-                >
-                    📧 Email
-                </a>
-
-                <a
-                    href="https://github.com/"
-                    target="_blank"
-                    class="contact-link"
-                >
-                    💻 GitHub
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/"
-                    target="_blank"
-                    class="contact-link"
-                >
-                    🔗 LinkedIn
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer>
+        <h1>
+            VEDHURUPARTHI
+            <span>VARUN!</span>
+        </h1>
+
+        <h2>CSE (AI/ML) STUDENT | PYTHON & C DEVELOPER</h2>
 
         <p>
-            © 2026 Vedhuruparthi Varun.
-            All Rights Reserved.
+            Welcome to my digital universe! I am a Computer
+            Science and Engineering student specializing in
+            Artificial Intelligence and Machine Learning.
+            I love programming, solving problems and creating
+            useful projects.
         </p>
 
-    </footer>
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore Projects</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
 
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">ABOUT <span>ME!</span></h2>
+
+    <div class="about-container">
+
+        <div class="comic-panel about-text">
+
+            <p>
+                I am a B.Tech student specializing in Computer
+                Science and Engineering with Artificial
+                Intelligence and Machine Learning.
+            </p>
+
+            <p>
+                I enjoy learning programming languages,
+                developing projects, solving programming
+                problems and exploring new technologies.
+            </p>
+
+            <p>
+                Currently, I am focusing on improving my
+                C and Python programming skills while
+                learning more about AI and Machine Learning.
+            </p>
+
+        </div>
+
+        <div class="about-info">
+
+            <div class="info-box">
+                <h3>COURSE</h3>
+                <p>B.Tech CSE (AI/ML)</p>
+            </div>
+
+            <div class="info-box">
+                <h3>PROGRAMMING</h3>
+                <p>C, Python, HTML, CSS</p>
+            </div>
+
+            <div class="info-box">
+                <h3>INTERESTS</h3>
+                <p>AI/ML, Web Development, DSA</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="section-title">MY <span>POWERS!</span></h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <div class="icon">💻</div>
+            <h3>C Programming</h3>
+            <p>Data Structures, algorithms, pointers, functions and problem solving.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🐍</div>
+            <h3>Python</h3>
+            <p>Python programming, functions, OOP, file handling and problem solving.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS and responsive website development.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🧠</div>
+            <h3>AI & ML</h3>
+            <p>Learning Artificial Intelligence, Machine Learning and data concepts.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">📊</div>
+            <h3>Power BI</h3>
+            <p>Data visualization, dashboards and basic data analysis.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🔧</div>
+            <h3>Tools</h3>
+            <p>VS Code, GitHub and other development tools.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">MY <span>MISSIONS!</span></h2>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <div class="project-number">MISSION 01</div>
+            <h3>GPS Navigation System</h3>
+            <p>
+                A navigation system developed using C and
+                Data Structures. It uses graph concepts
+                and Dijkstra's algorithm to find efficient routes.
+            </p>
+            <div class="project-tags">
+                <span class="tag">C</span>
+                <span class="tag">DSA</span>
+                <span class="tag">Graphs</span>
+                <span class="tag">Dijkstra</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">MISSION 02</div>
+            <h3>Birthday Website</h3>
+            <p>
+                A responsive birthday greeting website created
+                using HTML, CSS and JavaScript with animations
+                and an interactive design.
+            </p>
+            <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">MISSION 03</div>
+            <h3>Python CryptoTools</h3>
+            <p>
+                A Python package containing simple encryption
+                and encoding utilities including Caesar cipher,
+                reverse cipher and binary encoding.
+            </p>
+            <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Package</span>
+                <span class="tag">Encryption</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">MISSION 04</div>
+            <h3>Power BI Dashboard</h3>
+            <p>
+                A data analysis and visualization project
+                using Power BI to create interactive dashboards
+                and explore datasets.
+            </p>
+            <div class="project-tags">
+                <span class="tag">Power BI</span>
+                <span class="tag">Data Analysis</span>
+                <span class="tag">Visualization</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h2 class="section-title"><span>EDUCATION!</span></h2>
+
+    <div class="education-card">
+
+        <h3>B.Tech – Computer Science & Engineering</h3>
+
+        <h4>Artificial Intelligence & Machine Learning</h4>
+
+        <p>Currently pursuing B.Tech in CSE (AI/ML).</p>
+
+        <p>
+            Focus Areas: Programming, Data Structures,
+            Artificial Intelligence, Machine Learning
+            and Web Development.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">LET'S <span>CONNECT!</span></h2>
+
+    <div class="contact-container">
+
+        <p>
+            Have an idea? Want to collaborate?
+            Let's create something awesome together!
+        </p>
+
+        <div class="contact-links">
+
+            <a href="vedhuruparthivarun@gmail.com" class="contact-link">
+                📧 EMAIL
+            </a>
+
+            <a href="https://github.com/vedhuruparthi-varun-15" target="_blank" rel="noopener noreferrer" class="contact-link">
+                💻 GITHUB
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                🔗 LINKEDIN
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Vedhuruparthi Varun | THE END... ORIGIN STORY CONTINUES!</p>
+</footer>
 
 </body>
 </html>
