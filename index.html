@@ -1,17 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Varun | Comic Portfolio</title>
+<title>Varun | Comic Developer Portfolio</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 
-/* RESET */
+/* =========================
+   RESET
+========================= */
 
 * {
     margin: 0;
@@ -29,12 +33,12 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #f5f0e5;
+    background: #f5f0e5;
     color: var(--black);
     overflow-x: hidden;
 }
 
-/* COMIC BACKGROUND */
+/* COMIC DOT BACKGROUND */
 
 body::before {
     content: "";
@@ -47,11 +51,14 @@ body::before {
     background-size: 9px 9px;
 }
 
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
 nav {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
     background: var(--red);
@@ -88,14 +95,17 @@ nav {
     font-weight: 800;
     font-size: 13px;
     text-transform: uppercase;
-    transition: 0.2s;
+    transition: 0.3s;
 }
 
 .nav-links a:hover {
     color: var(--yellow);
+    transform: translateY(-3px);
 }
 
-/* GENERAL SECTIONS */
+/* =========================
+   GENERAL SECTIONS
+========================= */
 
 section {
     max-width: 1200px;
@@ -116,14 +126,16 @@ section {
     color: var(--red);
 }
 
-/* COMIC PANEL */
+/* =========================
+   COMIC PANEL
+========================= */
 
 .comic-panel {
     background: white;
     border: 4px solid black;
     box-shadow: 8px 8px 0 black;
     padding: 30px;
-    transition: 0.25s;
+    transition: 0.3s;
 }
 
 .comic-panel:hover {
@@ -131,18 +143,21 @@ section {
     box-shadow: 12px 12px 0 black;
 }
 
-/* HOME */
+/* =========================
+   HOME
+========================= */
 
 #home {
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding-top: 140px;
+    position: relative;
 }
 
 .home-content {
     max-width: 850px;
-    animation: popIn 0.8s ease;
+    animation: fadeUp 1s ease;
 }
 
 .comic-label {
@@ -169,12 +184,27 @@ section {
     color: var(--red);
     display: block;
     text-shadow: 5px 5px black;
+    animation: nameGlitch 3s infinite;
+    position: relative;
 }
 
 .home-content h2 {
     font-size: 22px;
     font-weight: 900;
     margin-bottom: 20px;
+    min-height: 34px;
+}
+
+/* TYPING ANIMATION */
+
+.typing-text {
+    display: inline-block;
+    border-right: 4px solid var(--red);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 4s steps(42, end) 1s forwards,
+               cursorBlink 0.7s infinite;
 }
 
 .home-content p {
@@ -184,7 +214,9 @@ section {
     margin-bottom: 30px;
 }
 
-/* COMIC BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 
 .buttons {
     display: flex;
@@ -200,7 +232,7 @@ section {
     font-weight: 900;
     text-transform: uppercase;
     box-shadow: 5px 5px black;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .primary {
@@ -214,11 +246,13 @@ section {
 }
 
 .btn:hover {
-    transform: translate(4px, 4px);
+    transform: translate(4px, 4px) scale(1.04);
     box-shadow: 1px 1px black;
 }
 
-/* ABOUT */
+/* =========================
+   ABOUT
+========================= */
 
 .about-container {
     display: grid;
@@ -233,6 +267,10 @@ section {
     margin-bottom: 20px;
 }
 
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
 .about-info {
     display: grid;
     gap: 18px;
@@ -243,10 +281,15 @@ section {
     border: 3px solid black;
     padding: 20px;
     box-shadow: 5px 5px black;
+    transition: 0.3s;
 }
 
 .info-box:nth-child(2) {
     background: var(--yellow);
+}
+
+.info-box:hover {
+    transform: translateX(8px);
 }
 
 .info-box h3 {
@@ -261,7 +304,9 @@ section {
     margin-top: 5px;
 }
 
-/* SKILLS */
+/* =========================
+   SKILLS
+========================= */
 
 .skills-container {
     display: grid;
@@ -275,7 +320,7 @@ section {
     padding: 30px 20px;
     text-align: center;
     box-shadow: 7px 7px black;
-    transition: 0.25s;
+    transition: 0.3s;
 }
 
 .skill-card:nth-child(even) {
@@ -283,7 +328,8 @@ section {
 }
 
 .skill-card:hover {
-    transform: rotate(-2deg) scale(1.04);
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 12px 12px black;
 }
 
 .skill-card .icon {
@@ -304,7 +350,9 @@ section {
     font-weight: 600;
 }
 
-/* PROJECTS */
+/* =========================
+   PROJECTS
+========================= */
 
 .projects-container {
     display: grid;
@@ -317,17 +365,33 @@ section {
     border: 4px solid black;
     padding: 30px;
     box-shadow: 8px 8px black;
-    transition: 0.25s;
+    transition: 0.3s;
     position: relative;
     overflow: hidden;
 }
 
-.project-card:nth-child(2) {
+.project-card:nth-child(even) {
     background: #fff3a0;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 6px;
+    background: var(--red);
+    transition: 0.5s;
+}
+
+.project-card:hover::before {
+    left: 0;
 }
 
 .project-card:hover {
     transform: translateY(-8px) rotate(1deg);
+    box-shadow: 12px 12px black;
 }
 
 .project-number {
@@ -366,7 +430,9 @@ section {
     font-weight: 900;
 }
 
-/* EDUCATION */
+/* =========================
+   EDUCATION
+========================= */
 
 .education-card {
     max-width: 800px;
@@ -375,6 +441,11 @@ section {
     border: 4px solid black;
     padding: 35px;
     box-shadow: 9px 9px black;
+    transition: 0.3s;
+}
+
+.education-card:hover {
+    transform: translateY(-7px);
 }
 
 .education-card h3 {
@@ -394,7 +465,9 @@ section {
     line-height: 1.8;
 }
 
-/* CONTACT */
+/* =========================
+   CONTACT
+========================= */
 
 .contact-container {
     max-width: 750px;
@@ -423,7 +496,7 @@ section {
     text-decoration: none;
     font-weight: 900;
     box-shadow: 5px 5px black;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .contact-link:hover {
@@ -433,7 +506,9 @@ section {
     box-shadow: 2px 2px black;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     background: black;
@@ -444,20 +519,141 @@ footer {
     font-weight: 700;
 }
 
-/* ANIMATION */
+/* =========================
+   POW INTRO ANIMATION
+========================= */
 
-@keyframes popIn {
-    from {
+.pow-effect {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 2000;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(65px, 12vw, 120px);
+    color: var(--yellow);
+    -webkit-text-stroke: 3px black;
+    text-shadow: 8px 8px var(--red);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: pow 1.1s ease-out forwards;
+}
+
+@keyframes pow {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-20deg);
         opacity: 0;
-        transform: scale(0.9) translateY(30px);
     }
-    to {
+
+    40% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(10deg);
         opacity: 1;
-        transform: scale(1) translateY(0);
+    }
+
+    75% {
+        transform: translate(-50%, -50%) scale(1) rotate(-5deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
     }
 }
 
-/* MOBILE */
+/* =========================
+   NAME GLITCH
+========================= */
+
+@keyframes nameGlitch {
+
+    0%, 90%, 100% {
+        text-shadow: 5px 5px black;
+        transform: translateX(0);
+    }
+
+    92% {
+        text-shadow: -4px 0 yellow, 4px 0 black;
+        transform: translateX(-3px);
+    }
+
+    95% {
+        text-shadow: 4px 0 yellow, -4px 0 black;
+        transform: translateX(3px);
+    }
+}
+
+/* =========================
+   TYPING KEYFRAMES
+========================= */
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes cursorBlink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* =========================
+   FADE UP
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   SCROLL PROGRESS BAR
+========================= */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 0%;
+    background: var(--yellow);
+    z-index: 2001;
+    border-bottom: 1px solid black;
+}
+
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width: 768px) {
 
@@ -485,7 +681,15 @@ footer {
     }
 
     .home-content h2 {
-        font-size: 18px;
+        font-size: 16px;
+        min-height: 50px;
+    }
+
+    .typing-text {
+        white-space: normal;
+        width: auto;
+        border-right: none;
+        animation: none;
     }
 
     .about-container,
@@ -498,47 +702,84 @@ footer {
         font-size: 43px;
     }
 
+    .education-card {
+        padding: 25px;
+    }
+
 }
 
 @media(max-width: 400px) {
+
     .nav-links {
         gap: 9px;
     }
 
     .home-content h1 {
-        font-size: 54px;
+        font-size: 52px;
     }
 
     .btn {
         padding: 12px 17px;
     }
+
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<!-- SCROLL PROGRESS -->
+
+<div class="scroll-progress" id="progress"></div>
+
+<!-- POW INTRO -->
+
+<div class="pow-effect" id="powEffect">POW!</div>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
 
 <nav>
+
     <div class="nav-container">
 
-        <div class="logo">VARUN!</div>
+        <div class="logo">
+            VARUN!
+        </div>
 
         <ul class="nav-links">
+
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
+
         </ul>
 
     </div>
+
 </nav>
 
-<!-- HOME -->
+<!-- =========================
+     HOME
+========================= -->
 
 <section id="home">
 
@@ -553,7 +794,11 @@ footer {
             <span>VARUN!</span>
         </h1>
 
-        <h2>CSE (AI/ML) STUDENT | PYTHON & C DEVELOPER</h2>
+        <h2>
+            <span class="typing-text">
+                CSE (AI/ML) STUDENT | PYTHON & C DEVELOPER
+            </span>
+        </h2>
 
         <p>
             Welcome to my digital universe! I am a Computer
@@ -564,19 +809,30 @@ footer {
         </p>
 
         <div class="buttons">
-            <a href="#projects" class="btn primary">Explore Projects</a>
-            <a href="#contact" class="btn secondary">Contact Me</a>
+
+            <a href="#projects" class="btn primary">
+                EXPLORE PROJECTS
+            </a>
+
+            <a href="#contact" class="btn secondary">
+                CONTACT ME
+            </a>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- ABOUT -->
+<!-- =========================
+     ABOUT
+========================= -->
 
 <section id="about">
 
-    <h2 class="section-title">ABOUT <span>ME!</span></h2>
+    <h2 class="section-title">
+        ABOUT <span>ME!</span>
+    </h2>
 
     <div class="about-container">
 
@@ -625,140 +881,196 @@ footer {
 
 </section>
 
-<!-- SKILLS -->
+<!-- =========================
+     SKILLS
+========================= -->
 
 <section id="skills">
 
-    <h2 class="section-title">MY <span>POWERS!</span></h2>
+    <h2 class="section-title">
+        MY <span>POWERS!</span>
+    </h2>
 
     <div class="skills-container">
 
         <div class="skill-card">
             <div class="icon">💻</div>
             <h3>C Programming</h3>
-            <p>Data Structures, algorithms, pointers, functions and problem solving.</p>
+            <p>
+                Data Structures, algorithms, pointers,
+                functions and problem solving.
+            </p>
         </div>
 
         <div class="skill-card">
             <div class="icon">🐍</div>
             <h3>Python</h3>
-            <p>Python programming, functions, OOP, file handling and problem solving.</p>
+            <p>
+                Python programming, functions, OOP,
+                file handling and problem solving.
+            </p>
         </div>
 
         <div class="skill-card">
             <div class="icon">🌐</div>
             <h3>Web Development</h3>
-            <p>HTML, CSS and responsive website development.</p>
+            <p>
+                HTML, CSS and responsive
+                website development.
+            </p>
         </div>
 
         <div class="skill-card">
             <div class="icon">🧠</div>
             <h3>AI & ML</h3>
-            <p>Learning Artificial Intelligence, Machine Learning and data concepts.</p>
+            <p>
+                Learning Artificial Intelligence,
+                Machine Learning and data concepts.
+            </p>
         </div>
 
         <div class="skill-card">
             <div class="icon">📊</div>
             <h3>Power BI</h3>
-            <p>Data visualization, dashboards and basic data analysis.</p>
+            <p>
+                Data visualization, dashboards
+                and basic data analysis.
+            </p>
         </div>
 
         <div class="skill-card">
             <div class="icon">🔧</div>
             <h3>Tools</h3>
-            <p>VS Code, GitHub and other development tools.</p>
+            <p>
+                VS Code, GitHub and other
+                development tools.
+            </p>
         </div>
 
     </div>
 
 </section>
 
-<!-- PROJECTS -->
+<!-- =========================
+     PROJECTS
+========================= -->
 
 <section id="projects">
 
-    <h2 class="section-title">MY <span>MISSIONS!</span></h2>
+    <h2 class="section-title">
+        MY <span>MISSIONS!</span>
+    </h2>
 
     <div class="projects-container">
 
         <div class="project-card">
+
             <div class="project-number">MISSION 01</div>
+
             <h3>GPS Navigation System</h3>
+
             <p>
                 A navigation system developed using C and
                 Data Structures. It uses graph concepts
                 and Dijkstra's algorithm to find efficient routes.
             </p>
+
             <div class="project-tags">
                 <span class="tag">C</span>
                 <span class="tag">DSA</span>
                 <span class="tag">Graphs</span>
                 <span class="tag">Dijkstra</span>
             </div>
+
         </div>
 
         <div class="project-card">
+
             <div class="project-number">MISSION 02</div>
+
             <h3>Birthday Website</h3>
+
             <p>
                 A responsive birthday greeting website created
                 using HTML, CSS and JavaScript with animations
                 and an interactive design.
             </p>
+
             <div class="project-tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
                 <span class="tag">JavaScript</span>
             </div>
+
         </div>
 
         <div class="project-card">
+
             <div class="project-number">MISSION 03</div>
+
             <h3>Python CryptoTools</h3>
+
             <p>
                 A Python package containing simple encryption
                 and encoding utilities including Caesar cipher,
                 reverse cipher and binary encoding.
             </p>
+
             <div class="project-tags">
                 <span class="tag">Python</span>
                 <span class="tag">Package</span>
                 <span class="tag">Encryption</span>
             </div>
+
         </div>
 
         <div class="project-card">
+
             <div class="project-number">MISSION 04</div>
+
             <h3>Power BI Dashboard</h3>
+
             <p>
                 A data analysis and visualization project
                 using Power BI to create interactive dashboards
                 and explore datasets.
             </p>
+
             <div class="project-tags">
                 <span class="tag">Power BI</span>
                 <span class="tag">Data Analysis</span>
                 <span class="tag">Visualization</span>
             </div>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- EDUCATION -->
+<!-- =========================
+     EDUCATION
+========================= -->
 
 <section id="education">
 
-    <h2 class="section-title"><span>EDUCATION!</span></h2>
+    <h2 class="section-title">
+        <span>EDUCATION!</span>
+    </h2>
 
     <div class="education-card">
 
-        <h3>B.Tech – Computer Science & Engineering</h3>
+        <h3>
+            B.Tech – Computer Science & Engineering
+        </h3>
 
-        <h4>Artificial Intelligence & Machine Learning</h4>
+        <h4>
+            Artificial Intelligence & Machine Learning
+        </h4>
 
-        <p>Currently pursuing B.Tech in CSE (AI/ML).</p>
+        <p>
+            Currently pursuing B.Tech in CSE (AI/ML).
+        </p>
 
         <p>
             Focus Areas: Programming, Data Structures,
@@ -770,11 +1082,15 @@ footer {
 
 </section>
 
-<!-- CONTACT -->
+<!-- =========================
+     CONTACT
+========================= -->
 
 <section id="contact">
 
-    <h2 class="section-title">LET'S <span>CONNECT!</span></h2>
+    <h2 class="section-title">
+        LET'S <span>CONNECT!</span>
+    </h2>
 
     <div class="contact-container">
 
@@ -785,15 +1101,22 @@ footer {
 
         <div class="contact-links">
 
-            <a href="vedhuruparthivarun@gmail.com" class="contact-link">
+            <a href="mailto:yourmail@gmail.com"
+               class="contact-link">
                 📧 EMAIL
             </a>
 
-            <a href="https://github.com/vedhuruparthi-varun-15" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <a href="https://github.com/vedhuruparthi-varun-15"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-link">
                 💻 GITHUB
             </a>
 
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <a href="https://www.linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-link">
                 🔗 LINKEDIN
             </a>
 
@@ -803,11 +1126,101 @@ footer {
 
 </section>
 
-<!-- FOOTER -->
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
-    <p>© 2026 Vedhuruparthi Varun | THE END... ORIGIN STORY CONTINUES!</p>
+
+    <p>
+        © 2026 Vedhuruparthi Varun.
+        THE END... ORIGIN STORY CONTINUES!
+    </p>
+
 </footer>
+
+<!-- =========================
+     JAVASCRIPT ANIMATIONS
+========================= -->
+
+<script>
+
+/* =========================
+   POW INTRO
+========================= */
+
+window.addEventListener("load", function() {
+
+    const pow = document.getElementById("powEffect");
+
+    setTimeout(function() {
+        pow.remove();
+    }, 1200);
+
+});
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer = new IntersectionObserver(
+
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("active");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.12
+    }
+
+);
+
+document.querySelectorAll(
+    "#about, #skills, #projects, #education, #contact, .skill-card, .project-card, .info-box"
+).forEach(function(element) {
+
+    element.classList.add("reveal");
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   SCROLL PROGRESS BAR
+========================= */
+
+window.addEventListener("scroll", function() {
+
+    const scrollTop = document.documentElement.scrollTop;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress =
+        scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+    document.getElementById("progress").style.width =
+        progress + "%";
+
+});
+
+
+</script>
 
 </body>
 </html>
